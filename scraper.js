@@ -4,7 +4,7 @@ const seeds = [68, 69, 70, 71, 72, 73, 74, 75, 76, 77];
 
 // The URL pattern for TDS DataDash pages - seed parameter
 const getUrl = (seed) =>
-  `https://sanand0.github.io/tdsdata/?seed=${seed}`;
+  `https://sanand0.github.io/tdsdata/js_table/?seed=${seed}`;
 
 (async () => {
   const browser = await chromium.launch();
