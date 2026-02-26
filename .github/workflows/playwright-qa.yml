@@ -1,0 +1,26 @@
+name: DataDash QA Playwright
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 23f2002825@ds.study.iitm.ac.in - Install dependencies
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium --with-deps
+
+      - name: Run Playwright scraper and print total sum
+        run: node scraper.js
